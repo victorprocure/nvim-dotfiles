@@ -29,6 +29,18 @@ require('lazydev').setup() -- teaches lua_ls about the nvim api
 
 vim.lsp.config('sourcekit', { filetypes = { 'swift' } })
 vim.lsp.config('kotlin_lsp', { cmd = { 'kotlin-lsp', '--stdio' } })
+--- Python: use the project's .venv when it has one, so imports resolve without activating it
+--- Ruff sorts imports, so basedpyright's own organize-imports is turned off
+vim.lsp.config('basedpyright', {
+  settings = { basedpyright = { disableOrganizeImports = true } },
+  before_init = function(_, config)
+    local venv_python = config.root_dir and config.root_dir .. '/.venv/bin/python'
+    if venv_python and vim.uv.fs_stat(venv_python) then
+      config.settings.python =
+        vim.tbl_deep_extend('force', config.settings.python or {}, { pythonPath = venv_python })
+    end
+  end,
+})
 vim.lsp.config('vtsls', {
   settings = {
     vtsls = { autoUseWorkspaceTsdk = true }, -- Use the repos typescript version

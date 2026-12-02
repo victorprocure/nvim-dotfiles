@@ -77,6 +77,12 @@ return {
     parsers = { 'yaml' },
     servers = { yamlls = 'yaml-language-server' },
   },
+  python = {
+    filetypes = { 'python' },
+    parsers = { 'python' },
+    servers = { basedpyright = 'basedpyright', ruff = 'ruff' },
+    formatters = { ruff_organize_imports = 'ruff', ruff_format = 'ruff' },
+  },
 
   other = {
     parsers = { 'sql', 'bash', 'dockerfile', 'diff', 'gitcommit', 'git_rebase' },
